@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  ecoloop-agent:
+    build: .
+    container_name: ecoloop_building_agent
+    ports:
+      - "8000:8000"
+      - "8050:8050"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DASHBOARD_PORT=8050
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama3
+      - DATABASE_PATH=/app/ecoloop.db
+    volumes:
+      - .:/app
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ecoloop_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_storage:/root/.ollama
+
+volumes:
+  ollama_storage:
